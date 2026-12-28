@@ -354,14 +354,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Liste blanche : villes sans frais de déplacement (normalisées, sans accents, en minuscules)
   const villesGratuites = [
     "monthey",
-    "muraz",
     "chemex",       // Chemex
     "choex",        // Choëx
     "troistorrents", // Troistorrents
     "chenarlier",
     "collombey",
     "les neyres",
-    "massongex"
+    "massongex",
+    "muraz",
+    "muraz monthey",
+    "muraz-sur-monthey",
+    "muraz sur monthey"
   ];
 
   /**
@@ -577,4 +580,93 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
+});
+
+/* ============================================
+   AJOUTS : ANIMATIONS
+   Placé après le code d'origine, sans le modifier
+   ============================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Progression de lecture
+  const bar = document.getElementById('scrollProgress');
+  let waiting = false;
+  const progress = () => {
+    waiting = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(progress); }
+  }, { passive: true });
+  progress();
+
+  if (calm) return;
+
+  // Titres : chaque mot dans son propre masque
+  document.querySelectorAll('.hero-title, .section-title, .booking-title').forEach(title => {
+    let n = 0;
+    [...title.childNodes].forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const parts = document.createDocumentFragment();
+      node.textContent.split(/([ \n]+)/).forEach(word => {
+        if (!word.trim()) { if (word) parts.append(' '); return; }
+        const mask = document.createElement('span');
+        const inner = document.createElement('span');
+        mask.className = 'w';
+        inner.style.setProperty('--n', n++);
+        inner.textContent = word;
+        mask.append(inner);
+        parts.append(mask);
+      });
+      node.replaceWith(parts);
+    });
+    title.classList.add('split');
+  });
+
+  // Bandeau Monthey : défile, et accélère avec la page
+  const track = document.getElementById('cityTrack');
+  const part = track.firstElementChild;
+  for (let i = 0; i < 3; i++) track.append(part.cloneNode(true));
+  const run = track.animate(
+    [{ transform: 'translateX(0)' }, { transform: 'translateX(-25%)' }],
+    { duration: 38000, iterations: Infinity }
+  );
+  let lastY = scrollY;
+  let easing = false;
+  const relax = () => {
+    run.playbackRate = Math.max(1, run.playbackRate * 0.94);
+    easing = run.playbackRate > 1.01;
+    if (easing) requestAnimationFrame(relax);
+  };
+  addEventListener('scroll', () => {
+    const speed = 1 + Math.min(6, Math.abs(scrollY - lastY) / 12);
+    lastY = scrollY;
+    if (speed > run.playbackRate) run.playbackRate = speed;
+    if (!easing) { easing = true; requestAnimationFrame(relax); }
+  }, { passive: true });
+  new IntersectionObserver(([e]) => (e.isIntersecting ? run.play() : run.pause())).observe(track.parentElement);
+  track.parentElement.addEventListener('pointerenter', () => run.pause());
+  track.parentElement.addEventListener('pointerleave', () => run.play());
+
+  // Logo : il s'incline vers le curseur
+  if (matchMedia('(hover: hover)').matches) {
+    const mark = document.querySelector('.hero-logo-mark');
+    const hero = document.getElementById('accueil');
+    hero.addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - 0.5;
+      const y = e.clientY / innerHeight - 0.5;
+      mark.style.transform = `perspective(900px) rotateY(${x * 16}deg) rotateX(${y * -12}deg)`;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { mark.style.transform = ''; });
+  }
+
+  // Filtres de la galerie : les photos se replacent en douceur
+  document.querySelectorAll('.filter-trigger').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-item:not(.hidden)').forEach((item, i) => item.animate(
+      [{ opacity: 0, transform: 'translateY(24px) scale(.96)' }, { opacity: 1, transform: 'none' }],
+      { duration: 500, delay: i * 45, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }
+    ));
+  }));
 });
