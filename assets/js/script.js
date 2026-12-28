@@ -670,3 +670,57 @@ document.addEventListener('DOMContentLoaded', () => {
     ));
   }));
 });
+
+/* ============================================
+   AJOUTS : TÉLÉPHONE TIKTOK
+   Le fil avance seul, comme dans l'application. Il s'arrête hors écran,
+   au survol, au clavier, avec le bouton pause ou si les animations sont réduites.
+   ============================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const feed = document.getElementById('tkFeed');
+  if (!feed) return;
+  const profile = document.getElementById('tkProfile');
+  const pause = document.getElementById('tkPause');
+  const home = document.getElementById('tkHome');
+  const me = document.getElementById('tkMe');
+  const slides = [...feed.querySelectorAll('.tk-slide')];
+  let current = 0;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let held = false;
+
+  const sync = () => {
+    feed.classList.toggle('stop', paused || held);
+    pause.setAttribute('aria-label', paused ? 'Relancer le défilement' : 'Mettre le défilement en pause');
+  };
+  const next = () => {
+    const before = slides[current];
+    current = (current + 1) % slides.length;
+    slides.forEach(s => s.classList.remove('out'));
+    before.classList.remove('on');
+    before.classList.add('out');
+    slides[current].classList.add('on');
+    // Une fois sortie par le haut, la vidéo repart en bas, sans être vue
+    setTimeout(() => before.classList.remove('out'), 600);
+  };
+
+  // La barre de lecture donne le rythme : quand elle est pleine, vidéo suivante
+  feed.addEventListener('animationend', e => { if (e.animationName === 'tk-time') next(); });
+  pause.addEventListener('click', () => { paused = !paused; if (!paused) held = false; sync(); });
+  const hold = on => { held = on; sync(); };
+  feed.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
+  feed.addEventListener('pointerleave', () => hold(false));
+  feed.addEventListener('focusin', e => { if (e.target !== pause && e.target.matches(':focus-visible')) hold(true); });
+  feed.addEventListener('focusout', () => hold(false));
+
+  const show = profileOn => {
+    profile.hidden = !profileOn;
+    feed.hidden = profileOn;
+    home.setAttribute('aria-pressed', String(!profileOn));
+    me.setAttribute('aria-pressed', String(profileOn));
+  };
+  home.addEventListener('click', () => show(false));
+  me.addEventListener('click', () => show(true));
+
+  new IntersectionObserver(([e]) => feed.classList.toggle('play', e.isIntersecting), { threshold: 0.3 }).observe(feed.closest('.phone'));
+  sync();
+});
