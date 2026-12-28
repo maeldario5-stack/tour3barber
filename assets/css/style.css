@@ -12,9 +12,9 @@
   --text-primary: #F5F5F5;
   --text-secondary: #A0A0A0;
   --text-muted: #8A8A8A;
-  --font-heading: 'Montserrat', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-script: 'Playfair Display', serif;
+  --font-heading: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Figtree', 'Segoe UI', sans-serif;
+  --font-script: 'Bodoni Moda', 'Didot', serif;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -865,6 +865,23 @@ body::after {
   max-width: 500px;
   margin-left: auto;
   margin-right: auto;
+}
+.booking-phone {
+  display: inline-block;
+  margin-bottom: 40px;
+}
+.booking-phone-number {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-block;
+}
+.booking-phone-number:hover {
+  color: var(--gold-light);
+  transform: scale(1.05);
 }
 .booking-divider {
   width: 100%;
@@ -1751,6 +1768,9 @@ body::after {
     padding: 50px 24px;
     width: 100%;
   }
+  .booking-phone-number {
+    font-size: 1.8rem;
+  }
   .hours-card, .info-card {
     padding: 28px;
   }
@@ -1799,4 +1819,156 @@ body::after {
   }
   .reveal { opacity: 1; transform: none; }
   body { animation: none; opacity: 1; }
+}
+
+/* ============================================
+   22. AJOUTS : POLICES, LOGO, MONTHEY
+   ============================================ */
+h1, h2, h3, h4 { font-weight: 800; line-height: 1; letter-spacing: 0; }
+h1 { font-size: clamp(2.6rem, 4.7vw, 4.9rem); }
+h2 { font-size: clamp(2.5rem, 4.8vw, 4.2rem); }
+.section-title, .about-title, .booking-title { letter-spacing: .01em; }
+.hero-title { font-weight: 900; line-height: 1.1; letter-spacing: 0; margin-bottom: 8px; }
+.hero-script { font-weight: 500; }
+.hero-subtitle { font-weight: 400; font-size: 1.1rem; color: var(--text-primary); }
+.btn-hero, .btn-cta, .btn-outline, .nav-cta, .btn-book { font-family: var(--font-body); }
+.menu-name { font-size: 1.75rem; line-height: 1.05; }
+.menu-price { font-size: 1.9rem; }
+.menu-price small { font-size: .8rem; font-family: var(--font-body); }
+.stat-number { font-size: 3.6rem; }
+.stat-label, .menu-duration { font-size: .9rem; }
+.booking-modal-title { font-size: 2.1rem; }
+.hours-card h3 { font-size: 1.7rem; }
+.mobile-nav a { font-size: 2.2rem; font-weight: 800; }
+.mobile-nav a.btn-cta { font-size: 1.05rem; color: #0a0a0a; }
+.gallery-item-overlay span { font-size: 1.05rem; }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* Logo */
+.navbar { --logo-h: 62px; }
+.navbar-logo img { height: var(--logo-h); width: auto; transition: height var(--transition-base), transform var(--transition-base); }
+.navbar.scrolled { --logo-h: 50px; }
+.hero-content { max-width: min(800px, 53vw); z-index: 3; }
+.hero-logo {
+  position: absolute; z-index: 2; right: 7vw; top: 50%;
+  width: min(38vw, 66vh); aspect-ratio: 1; margin-top: calc(min(38vw, 66vh) / -2 + 26px);
+  display: grid; place-items: center;
+}
+.hero-logo::before {
+  content: ''; position: absolute; inset: -22%; border-radius: 50%;
+  background: radial-gradient(circle, var(--bg-primary) 42%, rgba(10,10,10,.86) 54%, rgba(10,10,10,0) 70%);
+}
+.hero-logo .badge-ring { inset: 0; width: 100%; height: 100%; animation-duration: 60s; }
+.hero-logo .badge-text { font-family: var(--font-heading); font-weight: 700; font-size: 9px; letter-spacing: 0; opacity: 1; }
+.hero-logo-mark { position: relative; width: 63%; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.hero-logo-mark img { width: 100%; height: auto; }
+.hero-logo-shine {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask: url(../img/web/logo-complet.webp) center / 100% 100% no-repeat;
+  mask: url(../img/web/logo-complet.webp) center / 100% 100% no-repeat;
+}
+.hero-logo-shine::before {
+  content: ''; position: absolute; inset: -20% auto -20% 0; width: 38%;
+  background: linear-gradient(90deg, rgba(245,245,245,0), rgba(245,245,245,.85), rgba(245,245,245,0));
+  transform: translateX(-160%) skewX(-24deg);
+  animation: logo-shine 6s 1.6s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.footer-logo img { height: auto; width: 210px; opacity: 1; transition: transform var(--transition-base); }
+.footer-logo:hover img { transform: scale(1.04); }
+.mobile-nav img { width: 132px; height: auto; }
+
+/* Monthey */
+.hero-city {
+  display: flex; align-items: center; gap: .28em; flex-wrap: wrap;
+  font: 800 clamp(2rem, 4.7vw, 4.9rem)/1.1 var(--font-heading); text-transform: uppercase;
+  color: var(--text-primary); margin-bottom: 20px;
+}
+.hero-city svg { width: .85em; height: .85em; color: var(--gold); flex: none; }
+.hero-city strong { font-weight: 900; color: var(--gold); }
+.city-band { position: relative; z-index: 1; overflow: hidden; background: var(--bg-primary); border-block: 1px solid var(--gold); }
+.city-track { display: flex; width: max-content; will-change: transform; }
+.city-track span { flex: none; padding-block: 20px; font: 700 clamp(1.9rem, 3.6vw, 3.2rem)/1 var(--font-heading); text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
+.city-track b { font-weight: 900; color: var(--gold); }
+.city-track i { display: inline-block; width: .3em; height: .3em; margin: 0 .55em; border-radius: 50%; background: var(--gold-dark); vertical-align: .2em; }
+.about-watermark { opacity: .07; font-weight: 900; letter-spacing: .02em; }
+
+/* Images : on retire le voile qui les ternissait */
+.hero-bg img { filter: brightness(.62) saturate(.95); object-position: 50% 42%; }
+.gallery-item img { filter: none; }
+.gallery-item:hover img { filter: none; }
+
+/* ============================================
+   23. AJOUTS : ANIMATIONS
+   ============================================ */
+.scroll-progress { position: fixed; z-index: 1001; inset: 0 0 auto; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+
+/* Titres : les mots montent un par un */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .16em; margin-top: -.16em; padding-bottom: .06em; margin-bottom: -.06em; }
+.w > span { display: inline-block; transition: transform .9s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--n) * 70ms); }
+.split.reveal { opacity: 1; transform: none; transition: none; }
+.split.reveal:not(.visible) .w > span, .reveal:not(.visible) .split .w > span { transform: translateY(115%); }
+
+/* Photos : volet qui s'ouvre, image qui se pose */
+.gallery-item img { transition: transform 1s cubic-bezier(.22, 1, .36, 1), clip-path .9s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0); }
+html:not(.no-js) .gallery-item.reveal:not(.visible) img { clip-path: inset(100% 0 0 0); transform: scale(1.25); }
+.about-image-wrapper img { transition: transform 1.3s cubic-bezier(.22, 1, .36, 1), clip-path 1.2s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0); }
+html:not(.no-js) .about-image-wrapper:not(.visible) img { clip-path: inset(0 100% 0 0); transform: scale(1.2); }
+
+/* Tarifs : le trait se dessine, le prix arrive */
+.menu-item .menu-price { transition: transform .7s .25s cubic-bezier(.22, 1, .36, 1); }
+.menu-item.reveal:not(.visible) .menu-price { transform: translateX(40px); }
+.menu-dots { transform-origin: left; transition: transform 1s .15s cubic-bezier(.22, 1, .36, 1); border-bottom-color: var(--gold-dark); opacity: .55; }
+.menu-item.reveal:not(.visible) .menu-dots { transform: scaleX(0); }
+.menu-item .menu-name { transition: transform var(--transition-base), color var(--transition-fast); }
+.menu-item:hover .menu-name { transform: translateX(10px); color: var(--gold); }
+
+/* Section-label : le trait doré s'étire */
+.section-label::before { transform-origin: left; transition: transform .8s .2s cubic-bezier(.22, 1, .36, 1); }
+.section-label.reveal:not(.visible)::before { transform: scaleX(0); }
+
+/* Boutons : l'or remplit le bouton de gauche à droite */
+.btn-hero, .btn-outline:not(.filter-btn), .btn-book, .nav-cta { position: relative; overflow: hidden; isolation: isolate; }
+.btn-hero::after, .btn-outline:not(.filter-btn)::after, .btn-book::after, .nav-cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .btn-hero:hover, .btn-outline:not(.filter-btn):hover, .btn-book:hover, .nav-cta:hover { background: transparent; color: #0a0a0a; }
+  .btn-hero:hover::after, .btn-outline:not(.filter-btn):hover::after, .btn-book:hover::after, .nav-cta:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-js) .hero-logo-mark { animation: logo-in 1.3s .15s cubic-bezier(.22, 1, .36, 1) both; }
+  html:not(.no-js) .hero-logo .badge-ring { animation: spin 60s linear infinite, ring-in 1.6s .5s both; }
+  .hero-bg { animation: hero-zoom 2.4s cubic-bezier(.22, 1, .36, 1) both; }
+}
+@keyframes logo-in { from { opacity: 0; scale: .72; } }
+@keyframes ring-in { from { opacity: 0; } }
+@keyframes hero-zoom { from { transform: scale(1.14); } }
+@keyframes logo-shine { 0% { transform: translateX(-160%) skewX(-24deg); } 38%, 100% { transform: translateX(380%) skewX(-24deg); } }
+
+@media (max-width: 1024px) {
+  .about-image-wrapper { max-height: none; aspect-ratio: 4 / 5; max-width: 560px; }
+}
+@media (max-width: 768px) {
+  .navbar, .navbar.scrolled { --logo-h: 50px; padding-inline: 20px; }
+  .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 22px; padding: 88px 24px 40px; }
+  .hero-logo { position: relative; order: -1; right: auto; top: auto; margin: 0 auto; width: min(74vw, 38vh); }
+  .hero-content { max-width: 100%; }
+  .hero-title { font-size: clamp(2.2rem, 11.2vw, 4rem); margin-bottom: 4px; }
+  .hero-script { margin-bottom: 8px; font-size: clamp(1rem, 4.7vw, 1.6rem); line-height: 1.4; }
+  .hero-city { margin-bottom: 12px; font-size: clamp(1.6rem, 8.7vw, 3.4rem); flex-wrap: nowrap; white-space: nowrap; }
+  .hero-subtitle { font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
+  .city-track span { padding-block: 15px; }
+  .mobile-nav { gap: 20px; }
+  .stat-number { font-size: 2.8rem; }
+  .menu-name { font-size: 1.6rem; }
+  .gallery-item-overlay { opacity: 1; transform: none; }
+}
+@media (max-width: 768px) and (max-height: 720px) {
+  .hero { gap: 10px; padding: 76px 24px 24px; }
+  .hero-logo { width: 29vh; }
+  .hero-title { font-size: clamp(2rem, 10vw, 3.4rem); }
+  .hero-subtitle { font-size: .95rem; line-height: 1.45; margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .split .w > span, .gallery-item img, .about-image-wrapper img, .menu-item .menu-price, .menu-dots, .section-label::before { transform: none !important; clip-path: none !important; }
+  .hero-logo-shine { display: none; }
 }
